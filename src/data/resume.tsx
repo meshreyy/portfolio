@@ -10,7 +10,6 @@ import ofLogo from "@/components/ui/of_profile.png";
 import sihLogo from "@/components/ui/sih.png";
 import bvLogo from "@/components/ui/bv.png";
 import perpLogo from "@/components/ui/perp_photo.png";
-import skillRecLogo from "@/components/ui/skill_rec_photo.png";
 import funshikshaLogo from "@/components/ui/funshiksha_photo.png";
 import interstateLogo from "@/components/ui/interstate.png";
 
@@ -21,9 +20,9 @@ export const DATA = {
   location: "India",
   locationLink: "https://www.google.com/maps/place/India",
   description:
-    "Built React trading features across four networks and backend integrations spanning Go, Redis, REST/WebSocket APIs, and EVM data pipelines.",
+    "Full-stack software engineer building real-time trading applications and AI-powered tools with React, TypeScript, Go, Redis, and Python.",
   summary:
-    "At [Interstate](https://interstate.trade/landing), I built a Trenches experience for live Solana, BNB, Base, and Robinhood feeds; connected Go indexers and Redis-backed token services to React clients; and delivered holder-count provenance across four EVM chains. Other work includes idempotent ingestion for 1,064 KOL wallets, resumable ERC-20 balance backfills, and UI infrastructure supporting 56 venues and 53 smart-contract integrations. Outside work, I’m building a [perpetual futures exchange](/#projects) with Express/Bun, Redis Streams, and PostgreSQL. I also built a TF-IDF-based job-matching prototype.",
+    "Full-stack software engineer with 1+ year of experience building real-time trading applications using React, TypeScript, Go, and Redis. At [Interstate](https://interstate.trade/landing), I built multi-chain trading experiences, backend integrations, and resumable data pipelines. I also build AI-powered applications with Python, OpenAI, and retrieval-augmented generation (RAG), including a [SupplyChain Copilot](/#projects). Outside work, I’m building a [perpetual futures exchange](/#projects) with TypeScript, React, Node.js, and Redis Streams.",
   avatarUrl: "/profile_photo.webp",
   skills: [
     { name: "React", icon: ReactLight },
@@ -93,8 +92,8 @@ export const DATA = {
       location: "Remote",
       title: "Full Stack Engineer",
       logoUrl: interstateLogo,
-      start: "July 2026",
-      end: "Present",
+      start: "August 2025",
+      end: "November 2026",
       description:
         "Built React product features and connected them to Go indexers, Redis-backed token services, and REST/WebSocket APIs across a multi-chain trading product.",
       highlights: [
@@ -113,8 +112,8 @@ export const DATA = {
       location: "Remote",
       title: "Data Analyst",
       logoUrl: ofLogo,
-      start: "October 2025",
-      end: "March 2026",
+      start: "January 2025",
+      end: "May 2025",
       description:
         "Used BigQuery to trace missing ERA records and identify affected claims; the analysis supported recovery of 100,000 claims and recurring data-quality reporting.",
       highlights: [
@@ -135,89 +134,48 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "Perp CEX",
-      href: "https://prep-cex-backend.vercel.app/",
-      dates: "May 2026 - Present",
+      title: "SupplyChain Copilot",
+      href: "https://supplychain-copilot-252e.onrender.com",
+      dates: "2026",
       active: true,
       description:
-        "Built an event-driven perpetual-futures exchange with Express/Bun, Redis Streams, and PostgreSQL/Prisma. Implemented in-memory order matching, margin and position management, JWT authentication, and live Binance market-data ingestion over WebSockets for price updates and liquidation logic. Routed order commands through the backend, matching engine, and database with Redis consumer groups for durable handling.",
-      technologies: [
-        "Express",
-        "Bun",
-        "Redis Streams",
-        "PostgreSQL",
-        "Prisma",
-        "WebSockets",
-        "JWT",
-      ],
+        "Built a Python and Streamlit application backed by Firestore. Across 248 synthetic orders and 50 shipments, it identified 67 orders at risk and a shortfall of 1,046 units. Grounded OpenAI briefs in policy passages using BM25 RAG, validated JSON against order data, and flagged shortfalls above 10 units for same-day review.",
+      technologies: ["Python", "Streamlit", "Firestore", "OpenAI API", "BM25 RAG"],
       links: [
-        {
-          type: "Website",
-          href: "https://prep-cex-backend.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/meshreyy/prep_cex",
-          icon: <Icons.github className="size-3" />,
-        },
+        { type: "Website", href: "https://supplychain-copilot-252e.onrender.com", icon: <Icons.globe className="size-3" /> },
+        { type: "Source", href: "https://github.com/meshreyy/evidence-ai", icon: <Icons.github className="size-3" /> },
       ],
       image: perpLogo,
       video: "",
     },
     {
-      title: "FunShiksha — Offline-First STEM PWA",
-      href: "https://zesty-valkyrie-025e82.netlify.app/class-selection",
-      dates: "Oct 2025 - Nov 2025",
+      title: "Perp CEX",
+      href: "https://prep-cex-backend.vercel.app/",
+      dates: "May 2026 - August 2026",
       active: true,
       description:
-        "Built an offline-first multilingual STEM-learning PWA for rural learners, with dynamic translation and a teacher dashboard. Delivered with a 6-member team in 3–4 days for Smart India Hackathon 2025; selected among the Top 45 teams nationwide.",
-      technologies: [
-        "PWA",
-        "React",
-        "Multilingual",
-        "Offline-first",
-      ],
+        "Developed a TypeScript perpetual futures exchange with a React trading interface, Node.js and Express API, real-time order matching, and margin checks. Redis Streams carries orders, fills, and position updates between services.",
+      technologies: ["TypeScript", "React", "Node.js", "Express", "Redis Streams"],
       links: [
-        {
-          type: "Website",
-          href: "https://zesty-valkyrie-025e82.netlify.app/class-selection",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Demo",
-          href: "https://docs.google.com/videos/d/1W_oHag32VRjUVw7pcY6Fx4RZJfFEIlVgn2zs_PvxwfM/edit?usp=drive_link",
-          icon: <Icons.globe className="size-3" />,
-        },
+        { type: "Website", href: "https://prep-cex-backend.vercel.app/", icon: <Icons.globe className="size-3" /> },
+        { type: "Source", href: "https://github.com/meshreyy/prep_cex", icon: <Icons.github className="size-3" /> },
       ],
-      image: funshikshaLogo,
+      image: perpLogo,
       video: "",
     },
     {
-      title: "Content-Based Job Matcher",
-      href: "https://career-compass-xi-ivory.vercel.app/",
-      dates: "Feb 2026 - Apr 2026",
+      title: "FunShiksha",
+      href: "https://zesty-valkyrie-025e82.netlify.app",
+      dates: "2025",
       active: true,
       description:
-        "Python prototype using TF-IDF and cosine similarity to rank profile/job-description matches and surface potential skill gaps, related companies, and salary insights.",
-      technologies: [
-        "Python",
-        "TF-IDF",
-        "Cosine Similarity",
-      ],
+        "Collaborated on a multilingual STEM app for rural students using React, Node.js, and Lovable. Delivered offline lessons and a teacher dashboard to track progress and learning gaps in 3–4 days; the team placed in the national top 45 at Smart India Hackathon 2025.",
+      technologies: ["React", "Node.js", "PWA", "Offline learning"],
       links: [
-        {
-          type: "Website",
-          href: "https://career-compass-xi-ivory.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Demo",
-          href: "https://drive.google.com/file/d/1kT2bmfWKYw8GLTdctiWO3RejeOjAfTPx/view?usp=drive_link",
-          icon: <Icons.globe className="size-3" />,
-        },
+        { type: "Website", href: "https://zesty-valkyrie-025e82.netlify.app", icon: <Icons.globe className="size-3" /> },
+        { type: "Source", href: "https://github.com/meshreyy/MY-SIH-2025", icon: <Icons.github className="size-3" /> },
       ],
-      image: skillRecLogo,
+      image: funshikshaLogo,
       video: "",
     },
   ],

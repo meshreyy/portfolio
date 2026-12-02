@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=0.55in,right=0.55in,top=0.42in,bottom=0.42in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}\input{glyphtounicode}\pdfgentounicode=1
+\else
+  \usepackage{fontspec}\setmainfont{Latin Modern Roman}
+\fi
+\usepackage{xcolor,enumitem,titlesec,hyperref,microtype}
+\definecolor{navyblue}{RGB}{0,54,123}
+\hypersetup{colorlinks=true,urlcolor=navyblue,linkcolor=navyblue,pdftitle={Shreya Jha - Full-Stack Engineer},pdfauthor={Shreya Jha}}
+\urlstyle{same}\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{\MakeUppercase}[\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+\setlist[itemize]{leftmargin=13pt,label=\textbullet,itemsep=0.8pt,topsep=1.4pt,parsep=0pt,partopsep=0pt}
+\newcommand{\role}[3]{\textbf{#1}\hfill\textit{#3}\par\textit{#2}\par}
+\newcommand{\proj}[4]{\textbf{#1}\enspace\href{#3}{Demo}\enspace|\enspace\href{#4}{GitHub}\hfill\textit{#2}\par}
+\newcommand{\pr}[1]{\href{https://github.com/beenuar/AiSOC/pull/#1}{\##1}}
+\begin{document}
+\fontsize{9.8}{11.0}\selectfont
+\begin{center}
+{\LARGE\bfseries Shreya Jha}\par\vspace{2pt}
+Full-Stack Software Engineer \enspace|\enspace AI Applications\par\vspace{3pt}
+\small Bengaluru, Karnataka, India \enspace|\enspace +91 70147 06401 \enspace|\enspace \href{mailto:iamjhashreya@gmail.com}{iamjhashreya@gmail.com}\par
+\href{https://www.linkedin.com/in/shreyajha02/}{linkedin.com/in/shreyajha02} \enspace|\enspace \href{https://github.com/meshreyy}{github.com/meshreyy}
+\end{center}
+\vspace{-6pt}
+\section{Professional Summary}
+Full-stack software engineer with 1+ year of experience building real-time trading applications using React, TypeScript, Go, and Redis. Experienced in scalable backend services, REST and WebSocket APIs, and AI-powered applications using Python, OpenAI API, and retrieval-augmented generation (RAG).
+\section{Work Experience}
+\role{Interstate}{Full-Stack Engineer}{August 2025 \textendash{} November 2026}
+\begin{itemize}
+\item Combined live feeds from 4 chains in one React trading view. Traders can compare Solana, BNB, Base, and Robinhood tokens while keeping separate filters, trade routes, and purchase amounts for each chain.
+\item Preserved the source of token holder counts across 4 EVM chains by connecting Go indexers, Redis, and token services to React through REST and WebSocket APIs.
+\item Built a pipeline for 1,064 key opinion leader wallets that validates addresses and prevents duplicate records on repeat runs. Added checkpoints, reconciliation, and adaptive RPC scans to resume ERC-20 balance updates within budget.
+\item Standardized components for 56 venues across 4 product areas and tested 53 smart contract integrations. Added verified badges for non-native quote tokens and chart links only where price data existed.
+\end{itemize}
+\vspace{2pt}
+\role{Ocean Friends}{Data Analyst}{January 2025 \textendash{} May 2025}
+\begin{itemize}
+\item Recovered 100,000 claims by tracing missing Electronic Remittance Advice (ERA) data to the affected records.
+\item Investigated claims discrepancies in BigQuery. Automated 3 types of reporting: routine reports, exception alerts, and stakeholder emails.
+\end{itemize}
+\section{Projects}
+\proj{SupplyChain Copilot}{2026}{https://supplychain-copilot-252e.onrender.com}{https://github.com/meshreyy/evidence-ai}
+\begin{itemize}
+\item Built a Python and Streamlit application backed by Firestore. Across 248 synthetic orders and 50 shipments, it identified 67 orders at risk and a shortfall of 1,046 units.
+\item Grounded OpenAI briefs in policy passages using BM25 retrieval-augmented generation (RAG). Validated JSON outputs against order data and flagged shortfalls above 10 units for same-day review.
+\end{itemize}
+\vspace{2pt}
+\proj{Perp CEX}{May 2026 \textendash{} August 2026}{https://prep-cex-backend.vercel.app/}{https://github.com/meshreyy/prep_cex}
+\begin{itemize}\item Developed a TypeScript perpetual futures exchange with a React trading interface, a Node.js and Express API, real-time order matching, and margin checks. Redis Streams carries orders, fills, and position updates between services.\end{itemize}
+\vspace{2pt}
+\proj{FunShiksha}{2025}{https://zesty-valkyrie-025e82.netlify.app}{https://github.com/meshreyy/MY-SIH-2025}
+\begin{itemize}\item Collaborated on a multilingual STEM app for rural students using React, Node.js, and Lovable. Delivered offline lessons and a dashboard for teachers to track progress and learning gaps in 3--4 days.\end{itemize}
+\section{Open Source Contributions}
+\textbf{AiSOC}\enspace Open Source Contributor, 8 accepted changes\hfill\textit{October 2026}\par
+\begin{itemize}
+\item Added readiness checks for 5 services to distinguish PostgreSQL or Kafka outages from degraded ClickHouse or Neo4j dependencies. \pr{1480} (merged via \pr{1489})
+\item Migrated 29 continuous integration jobs across 25 GitHub Actions workflows to a shared PostgreSQL startup action with a backup Docker image registry. \pr{1434}
+\item Fixed 2 retry failures. Scheduled threat hunts now retry after failure, and connectors retain their checkpoints when a batch of events is only partially accepted. \pr{1567}, \pr{1441}
+\item Corrected critical-event handling in 4 Python connectors and added regression tests for PagerDuty (\pr{1411}), Datadog (\pr{1409}), Tines (\pr{1377}), and Lacework (\pr{1374}).
+\end{itemize}
+\textbf{EventMappr} (GSSoC 2025)\enspace Added map markers, filters, and location refresh to Find \& Book Nearby Spots. \href{https://github.com/Bhavya1352/eventmappr/pull/309}{\#309}
+\section{Skills}
+\textbf{Programming:} Python, TypeScript, JavaScript, Go, C++\par
+\textbf{Frontend:} React, Tailwind CSS, Streamlit, progressive web apps\par
+\textbf{Backend:} Node.js, Express, FastAPI, REST APIs, WebSockets\par
+\textbf{Applied AI:} OpenAI API, prompt design, BM25 retrieval, large language model evaluation\par
+\textbf{Data:} PostgreSQL, Redis Streams, BigQuery, Firebase Firestore, Supabase\par
+\textbf{Testing and delivery:} Regression testing, GitHub Actions, Docker, Vercel\par
+\textbf{Blockchain:} EVM, ERC-20, smart contract integration, RPC\par
+\section{Education}
+\textbf{Banasthali Vidyapith University}\enspace|\enspace Jaipur, India\hfill 2023 \textendash{} 2026\par
+Bachelor of Computer Applications (BCA)\hfill 8.6 CGPA
+\section{Achievements}
+Placed in the top 10 in the TLE Eliminators competitive programming course. Reached the national top 45 with the FunShiksha team at Smart India Hackathon 2025.
+\end{document}
