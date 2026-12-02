@@ -145,7 +145,7 @@ export const DATA = {
         { type: "Website", href: "https://supplychain-copilot-252e.onrender.com", icon: <Icons.globe className="size-3" /> },
         { type: "Source", href: "https://github.com/meshreyy/evidence-ai", icon: <Icons.github className="size-3" /> },
       ],
-      image: perpLogo,
+      image: "/supplychain-copilot.png",
       video: "",
     },
     {
