@@ -123,6 +123,12 @@
 .projectLinks a, .backToTimeline { display: inline-flex; align-items: center; gap: 6px; color: #e5e5e3; font-size: 10px; text-decoration: none; }
 .projectLinks a:hover, .backToTimeline:hover { color: #ffffff; }
 .backToTimeline { width: fit-content; margin: 35px auto 0; color: #a8a399; }
+.contactSection { display: flex; min-height: 45svh; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 70px 24px 90px; border-top: 1px solid rgba(255,255,255,.1); color: #f2f2f0; background: #171717; text-align: center; }
+.contactSection h2 { margin: 0; font-size: clamp(30px, 4vw, 46px); font-weight: 400; letter-spacing: -.05em; }
+.contactLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.contactLinks a { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; padding: 0 15px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; color: #f2f2f0; background: rgba(255,255,255,.035); font-size: 11px; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
+.contactLinks a:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.09); }
+.xMark { display: inline-grid; width: 17px; height: 17px; place-items: center; font-size: 14px; font-weight: 700; }
 .loadingScreen { position: absolute; z-index: 80; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #171614; animation: loadingOut .38s ease .08s forwards; pointer-events: none; }
 .loadingMark { color: #eeeae2; font-size: 24px; font-weight: 700; letter-spacing: -.08em; }
 .loadingMark span { color: #f2f2f0; }
