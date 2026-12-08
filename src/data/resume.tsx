@@ -139,8 +139,8 @@ export const DATA = {
       dates: "2026",
       active: true,
       description:
-        "Built a Python and Streamlit application backed by Firestore. Across 248 synthetic orders and 50 shipments, it identified 67 orders at risk and a shortfall of 1,046 units. Grounded OpenAI briefs in policy passages using BM25 RAG, validated JSON against order data, and flagged shortfalls above 10 units for same-day review.",
-      technologies: ["Python", "Streamlit", "Firestore", "OpenAI API", "BM25 RAG"],
+        "Built a Python and Streamlit decision-support app backed by Firestore for investigating delayed inbound shipments. Deterministic allocation analyzed 248 synthetic orders across 50 shipments, identifying 67 at-risk orders and 1,046 uncovered units. BM25 retrieves relevant policy passages for bounded OpenAI explanations; validated facts and escalation rules remain under Python control.",
+      technologies: ["Python", "Streamlit", "Firestore", "OpenAI API", "BM25", "pytest"],
       links: [
         { type: "Website", href: "https://supplychain-copilot-252e.onrender.com", icon: <Icons.globe className="size-3" /> },
         { type: "Source", href: "https://github.com/meshreyy/evidence-ai", icon: <Icons.github className="size-3" /> },
