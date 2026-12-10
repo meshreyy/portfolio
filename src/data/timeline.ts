@@ -31,6 +31,7 @@ export const timeline: TimelineItem[] = [
     year: 2025,
     kind: "Experience",
     summary: "Analyzed missing ERA records in BigQuery to identify claims tied to a 100,000-claim recovery, then automated recurring exception and stakeholder reporting.",
+    demoUrl: "https://oceanfriends.ai/",
     metrics: ["100,000 claims recovered", "ERA gaps traced", "3 report types automated", "BigQuery"],
     technologies: ["BigQuery", "Data Analysis", "Automation"],
   },

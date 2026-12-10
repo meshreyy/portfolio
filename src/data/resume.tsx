@@ -107,7 +107,7 @@ export const DATA = {
     },
     {
       company: "Ocean Friends",
-      href: "#",
+      href: "https://oceanfriends.ai/",
       badges: [],
       location: "Remote",
       title: "Data Analyst",
