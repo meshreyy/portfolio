@@ -48,6 +48,7 @@ const polarAngles = timeline.map((item) => {
   const index = experienceItems.findIndex((experience) => experience.id === item.id);
   return 30 + index * (120 / Math.max(1, experienceItems.length - 1));
 });
+const mailComposeUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=iamjhashreya%40gmail.com&body=Hi%20Shreya%2C%0A%0A";
 const firstAngle = polarAngles[0] ?? 0;
 const rotationSpan = (polarAngles.at(-1) ?? firstAngle) - firstAngle;
 
@@ -142,7 +143,6 @@ export default function TimelinePortfolio() {
   const coreTextRef = useRef<HTMLSpanElement>(null);
   const trackRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLElement>(null);
-  const contactRef = useRef<HTMLElement>(null);
   const snapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const frameRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -251,12 +251,6 @@ export default function TimelinePortfolio() {
     const grid = gridRef.current;
     if (root && grid) root.scrollTo({ top: grid.offsetTop, behavior: reducedMotion ? "auto" : "smooth" });
   };
-  const goToContact = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    const root = scrollRef.current;
-    const contact = contactRef.current;
-    if (root && contact) root.scrollTo({ top: contact.offsetTop, behavior: reducedMotion ? "auto" : "smooth" });
-  };
 
   return (
     <main className={`timelineRoot ${styles.experience} ${ready ? styles.ready : ""}`} ref={scrollRef}>
@@ -275,7 +269,7 @@ export default function TimelinePortfolio() {
             <nav aria-label="Main navigation" className={styles.topbarLinks}>
               <a className={styles.resumeLink} href="#all-projects" onClick={goToProjects}>All projects</a>
               <a className={styles.resumeLink} href="/Shreya_Jha.pdf" rel="noreferrer" target="_blank">Resume</a>
-              <a className={styles.contactLink} href="#contact" onClick={goToContact}>Let&apos;s talk <ArrowUpRight size={14} /></a>
+              <a className={styles.contactLink} href={mailComposeUrl} rel="noreferrer" target="_blank">Let&apos;s talk <ArrowUpRight size={14} /></a>
             </nav>
           </header>
 
@@ -283,6 +277,13 @@ export default function TimelinePortfolio() {
             <span className={styles.eyebrow}>FULL-STACK ENGINEER&nbsp; · &nbsp;AI APPLICATIONS</span>
             <h1>Building systems<br /><em>that move things<br className={styles.mobileBreak} /> forward.</em></h1>
             <p>Selected work and experience, mapped across time.</p>
+            <div className={styles.heroActions}>
+              <a className={styles.heroPrimary} href="#all-projects" onClick={goToProjects}>Explore selected work <ArrowRight size={14} /></a>
+              <a className={styles.heroSecondary} href="/Shreya_Jha.pdf" rel="noreferrer" target="_blank">Resume <ArrowUpRight size={13} /></a>
+            </div>
+            <div aria-label="Areas of focus" className={styles.heroTags}>
+              <span>Real-time systems</span><span>Applied AI</span><span>Data platforms</span>
+            </div>
           </div>
 
           <div aria-hidden="true" className={styles.focusLine} />
@@ -371,14 +372,14 @@ export default function TimelinePortfolio() {
         <a className={styles.backToTimeline} href="#top" onClick={(event) => { event.preventDefault(); scrollRef.current?.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); }}><ArrowLeft size={14} /> Back to timeline</a>
       </section>
 
-      <section aria-labelledby="contact-heading" className={styles.contactSection} id="contact" ref={contactRef}>
+      <section aria-labelledby="contact-heading" className={styles.contactSection} id="contact">
         <span className={styles.eyebrow}>CONTACT</span>
         <h2 id="contact-heading">Let&apos;s connect.</h2>
         <nav aria-label="Contact and social links" className={styles.contactLinks}>
           <a href="https://github.com/meshreyy" rel="noreferrer" target="_blank"><Github size={17} /> GitHub <ArrowUpRight size={13} /></a>
           <a href="https://x.com/Shreyaa0207" rel="noreferrer" target="_blank"><span aria-hidden="true" className={styles.xMark}>X</span> X <ArrowUpRight size={13} /></a>
           <a href="https://www.linkedin.com/in/shreyajha02/" rel="noreferrer" target="_blank"><Linkedin size={17} /> LinkedIn <ArrowUpRight size={13} /></a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=iamjhashreya%40gmail.com&body=Hi%20Shreya%2C%0A%0A" rel="noreferrer" target="_blank"><Mail size={17} /> Email me</a>
+          <a href={mailComposeUrl} rel="noreferrer" target="_blank"><Mail size={17} /> Email me</a>
         </nav>
       </section>
       {dialogItem && <DemoDialog item={dialogItem} onClose={() => setDialogItem(null)} />}
