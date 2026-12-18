@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import TimelinePortfolio from "@/components/timeline-portfolio";
+import ReferencePortfolio from "@/components/reference-portfolio";
 
 export const metadata: Metadata = {
-  title: "Shreya Jha — Full-Stack Engineer & AI Applications",
+  title: "Shreya Jha — Full-Stack Software Engineer",
   description:
-    "Selected full-stack engineering experience and projects across real-time trading, applied AI, and data systems.",
+    "Shreya Jha builds real-time trading products and practical AI applications. Explore selected projects, experience, and open-source work.",
   openGraph: {
-    title: "Shreya Jha — Full-Stack Engineer",
-    description:
-      "Selected work across real-time trading, applied AI, and data systems.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shreya Jha — Full-Stack Engineer",
+    title: "Shreya Jha — Full-Stack Software Engineer",
     description: "Selected work across real-time trading, applied AI, and data systems.",
+    type: "website",
   },
 };
 
 export default function Page() {
-  return <TimelinePortfolio />;
+  return <ReferencePortfolio />;
 }
