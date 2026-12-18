@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin, FileText, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, FileText, ExternalLink, BrainCircuit, Code2, Mic, Radio } from "lucide-react";
 import styles from "./reference-portfolio.module.css";
 
 const projects = [
@@ -16,6 +16,18 @@ const prs = [
 ];
 
 const stack = ["React", "TypeScript", "Go", "Python", "Node.js", "Redis", "PostgreSQL", "WebSockets", "OpenAI / RAG", "EVM"];
+const techIconPaths: Record<string, string> = {
+  React: "react", TypeScript: "typescript", Go: "go", Python: "python",
+  "Node.js": "nodedotjs", Redis: "redis", PostgreSQL: "postgresql", EVM: "ethereum",
+  SQLite: "sqlite", Streamlit: "streamlit", Firestore: "firebase",
+};
+
+function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
+  const icon = techIconPaths[name];
+  if (icon) return <Image src={`/tech-icons/${icon}.svg`} alt="" width={size} height={size} className={styles.techLogo} />;
+  const Icon = name.includes("Speech") ? Mic : name.includes("Socket") ? Radio : name.includes("Groq") || name.includes("OpenAI") || name.includes("BM25") || name.includes("RAG") ? BrainCircuit : Code2;
+  return <Icon aria-hidden="true" size={size} className={styles.genericTechIcon} />;
+}
 
 export default function ReferencePortfolio() {
   return <main className={styles.site} id="home">
@@ -40,11 +52,11 @@ export default function ReferencePortfolio() {
         <div className={styles.socials}><a href="https://github.com/meshreyy" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="https://www.linkedin.com/in/shreyajha02/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a><a href="mailto:iamjhashreya@gmail.com" aria-label="Email"><Mail/></a><a href="/Shreya_Jha.pdf" target="_blank" rel="noreferrer" aria-label="Resume"><FileText/></a></div>
       </section>
 
-      <section className={styles.stackSection} aria-labelledby="stack-heading"><h2 className={styles.label} id="stack-heading">TECH STACK</h2><div className={styles.stack}>{stack.map((item, i)=><span key={item} className={styles.stackItem}><b className={`${styles.stackMark} ${styles[`mark${i}`]}`}>{item === "OpenAI / RAG" ? "AI" : item === "WebSockets" ? "WS" : item === "PostgreSQL" ? "PG" : item === "TypeScript" ? "TS" : item === "Node.js" ? "JS" : item === "React" ? "⚛" : item === "Python" ? "Py" : item === "Redis" ? "R" : item === "EVM" ? "◈" : "Go"}</b><span>{item}</span></span>)}</div></section>
+      <section className={styles.stackSection} aria-labelledby="stack-heading"><h2 className={styles.label} id="stack-heading">TECH STACK</h2><div className={styles.stack}>{stack.map(item=><span key={item} className={styles.stackItem}><TechIcon name={item} size={32}/><span>{item}</span></span>)}</div></section>
 
       <section className={styles.projects} id="work"><div className={styles.sectionTop}><h2 className={styles.label}>FEATURED PROJECTS</h2><a href="https://github.com/meshreyy" target="_blank" rel="noreferrer">All repositories <ArrowUpRight size={13}/></a></div><div className={styles.projectGrid}>{projects.map(project=><article className={styles.projectCard} key={project.name}><a href={project.live ?? project.repo} target="_blank" rel="noreferrer" className={styles.projectPreview} aria-label={`Open ${project.name}`}>
         {project.image ? <Image src={project.image} alt={`${project.name} interface`} fill sizes="(max-width: 700px) 100vw, 520px" /> : <div className={styles.backtalkPreview}><div className={styles.fakeTop}><span/><span/><span/><small>BACKTALK / PRACTICE SESSION</small></div><div className={styles.chat}><small>INTERVIEWER · PROJECT DISCUSSION</small><strong>Walk me through how your project works.</strong><p>Take a moment to think, then answer when you’re ready.</p><div className={styles.voice}><span>●</span><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><small>LISTENING</small></div><div className={styles.transcript}>Your answer appears here. Edit the transcript before sending.</div></div></div>}
-        <span className={styles.previewOpen}><ArrowUpRight size={16}/></span></a><div className={styles.projectBody}><div className={styles.projectHeading}><h3>{project.name}</h3><span>{project.category}</span></div><p>{project.description}</p><div className={styles.projectTags}>{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className={styles.projectActions}>{project.live&&<a href={project.live} target="_blank" rel="noreferrer">Live preview <ExternalLink size={12}/></a>}<a href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> Source <ArrowUpRight size={12}/></a></div></div></article>)}</div></section>
+        <span className={styles.previewOpen}><ArrowUpRight size={16}/></span></a><div className={styles.projectBody}><div className={styles.projectHeading}><h3>{project.name}</h3><span>{project.category}</span></div><p>{project.description}</p><div className={styles.projectTags}>{project.stack.map(tag=><span key={tag}><TechIcon name={tag} size={13}/>{tag}</span>)}</div><div className={styles.projectActions}>{project.live&&<a href={project.live} target="_blank" rel="noreferrer">Live preview <ExternalLink size={12}/></a>}<a href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> Source <ArrowUpRight size={12}/></a></div></div></article>)}</div></section>
 
       <section className={styles.openSource}><div className={styles.sectionTop}><h2 className={styles.label}>OPEN SOURCE</h2><span className={styles.accepted}>8 ACCEPTED CHANGES</span></div><div className={styles.prList}>{prs.map(pr=><article className={styles.prRow} key={pr.number}><span className={styles.prGlyph}>↗</span><div className={styles.prDetails}><span className={styles.repoName}>{pr.repo}</span><a href={`https://github.com/${pr.repo}/pull/${pr.number}`} target="_blank" rel="noreferrer">{pr.title}</a><small>{pr.note}{pr.extra?.map(number=><span key={number}> · <a href={`https://github.com/${pr.repo}/pull/${number}`} target="_blank" rel="noreferrer">#{number}</a></span>)}</small></div><a className={styles.prNumber} href={`https://github.com/${pr.repo}/pull/${pr.number}`} target="_blank" rel="noreferrer">#{pr.number} <ArrowUpRight size={12}/></a></article>)}</div><a className={styles.allContributions} href="https://github.com/beenuar/AiSOC/pulls?q=is%3Apr+author%3Ameshreyy" target="_blank" rel="noreferrer">View contributions on GitHub <ArrowUpRight size={13}/></a></section>
 
