@@ -3,3 +3,4 @@
 @media(max-width:400px){.container{width:calc(100% - 28px)}.nav{gap:19px}.avatar{width:64px;height:76px}.identity h1{font-size:26px}.meta{grid-template-columns:1fr}.meta>div:last-child{display:none}.projectPreview{height:205px}.projectBody{padding:15px}.prRow{gap:10px;padding:12px}.prDetails>a{font-size:11px}.prNumber{font-size:9px}}
 
 .stackItem{gap:9px}.techLogo{display:block;flex:none;object-fit:contain}.genericTechIcon{flex:none;color:#aaaab4}.projectTags span{display:inline-flex;align-items:center;gap:5px}.projectTags .techLogo{width:13px;height:13px}.projectTags .genericTechIcon{color:#9c9ca5}
+.experienceItem ul{list-style:none;padding-left:17px}.experienceItem li{position:relative;padding-left:0}.experienceItem li::before{content:"•";position:absolute;left:-15px;color:#85858d}
